@@ -11,7 +11,9 @@ public abstract class LeitorDeArquivoCsv<T> : ILeitorDeArquivos<T>
         this.caminhoDoArquivoASerLido = caminhoDoArquivoASerLido;
     }
 
-    public virtual IEnumerable<T> RealizaLeitura()
+    protected abstract T CreateObject(string linha);
+
+    public IEnumerable<T> RealizaLeitura()
     {
         if (string.IsNullOrEmpty(caminhoDoArquivoASerLido))
         {
@@ -24,17 +26,10 @@ public abstract class LeitorDeArquivoCsv<T> : ILeitorDeArquivos<T>
             string? linha = sr.ReadLine();
             if (linha is not null)
             {
-                var obj = CriarDaLinhaCsv(linha);
+                T obj = CreateObject(linha);
                 lista.Add(obj);
             }
         }
         return lista;
-    }
-
-    public abstract T CriarDaLinhaCsv(string linha);
-
-    IEnumerable<Pet> ILeitorDeArquivos<T>.RealizaLeitura()
-    {
-        throw new NotImplementedException();
     }
 }

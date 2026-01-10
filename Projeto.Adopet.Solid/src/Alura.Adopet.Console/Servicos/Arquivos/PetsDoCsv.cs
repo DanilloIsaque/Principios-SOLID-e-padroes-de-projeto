@@ -11,7 +11,7 @@ namespace Alura.Adopet.Console.Servicos.Arquivos
         {
         }
 
-        public override Pet CriarDaLinhaCsv(string linha)
+        protected override Pet CreateObject(string linha)
         {
             string[]? propriedades = linha?.Split(';') ?? throw new ArgumentNullException("Texto não pode ser nulo!");
 

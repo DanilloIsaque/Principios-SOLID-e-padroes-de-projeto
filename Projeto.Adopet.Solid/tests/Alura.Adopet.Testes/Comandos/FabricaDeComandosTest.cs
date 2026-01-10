@@ -15,6 +15,18 @@ public class FabricaDeComandosTest
         Assert.IsType<Import>(comando);
     }
 
+
+    [Fact]
+    public void DadoUmParametroDeveRetornarUmTipoList()
+    {
+        //Arrange
+        string[] args = { "import", "lista.csv" };
+        //Act
+        var comando = ComandosFactory.CriarComando(args);
+        //Assert
+        Assert.IsType<List>(comando);
+    }
+
     [Fact]
     public void DadoUmParametroInvalidoDeveRetornarNulo()
     {

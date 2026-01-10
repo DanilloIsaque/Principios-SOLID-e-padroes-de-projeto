@@ -38,7 +38,19 @@ namespace Alura.Adopet.Console.UI
                 case SuccessWithDocs d:
                     ExibeDocumentacao(d);
                     break;
+                case SuccessWithClientes c:
+                    ExibeClientes(c);
+                    break;
             }
+        }
+
+        private static void ExibeClientes(SuccessWithClientes c)
+        {
+            foreach (var cliente in c.Data)
+            {
+                System.Console.WriteLine(cliente);
+            }
+            System.Console.WriteLine(c.Message);
         }
 
         private static void ExibeDocumentacao(SuccessWithDocs documentacaoComando)
@@ -64,7 +76,7 @@ namespace Alura.Adopet.Console.UI
         {
             System.Console.ForegroundColor = ConsoleColor.Red;
             var error = result.Errors.First();
-            System.Console.WriteLine($"Aconteceu um exceção: {error.Message}");
+            System.Console.WriteLine($"Aconteceu uma exceção: {error.Message}");
         }
     }
 }

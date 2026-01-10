@@ -16,16 +16,22 @@ public static class ComandosFactory
         {
             case "import":
                 var httpClientPet = new PetService(new AdopetAPIClientFactory().CreateClient("adopet"));
-                var leitorDeArquivos = LeitorDeArquivosFactory.CreatePetFrom(argumentos[1]);
+                var leitorDeArquivos = LeitorDeArquivosFactory.CreateLeitorDePets(argumentos[1]);
                 if (leitorDeArquivos is null) { return null; }
                 return new Import(httpClientPet, leitorDeArquivos);
+
+            case "import-clientes":
+                var service = new ClienteService(new AdopetAPIClientFactory().CreateClient("adopet"));
+                var leitorDeArquivosCliente = LeitorDeArquivosFactory.CreateLeitorDeClientes(argumentos[1]);
+                if (leitorDeArquivosCliente is null) { return null; }
+                return new ImportClientes(service, leitorDeArquivosCliente);
 
             case "list":
                 var httpClientPetList = new PetService(new AdopetAPIClientFactory().CreateClient("adopet"));
                 return new List(httpClientPetList);
 
             case "show":
-                var leitorDeArquivosShow = LeitorDeArquivosFactory.CreatePetFrom(argumentos[1]);
+                var leitorDeArquivosShow = LeitorDeArquivosFactory.CreateLeitorDePets(argumentos[1]);
                 if (leitorDeArquivosShow is null) { return null; }
                 return new Show(leitorDeArquivosShow);
 
