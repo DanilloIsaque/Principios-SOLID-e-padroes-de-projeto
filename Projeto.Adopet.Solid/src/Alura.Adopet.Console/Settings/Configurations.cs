@@ -10,7 +10,7 @@ namespace Alura.Adopet.Console.Settings
             return new ConfigurationBuilder()
                 .SetBasePath(Directory.GetCurrentDirectory())
                 .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
-                .AddUserSecrets("")
+                .AddUserSecrets("7dd40a68-35b5-40c1-9a17-46dbe7bb4bf6")
                 .Build();
         }
 
