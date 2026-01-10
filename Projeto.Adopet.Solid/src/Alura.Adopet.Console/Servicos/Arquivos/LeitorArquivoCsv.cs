@@ -1,12 +1,12 @@
-﻿using Alura.Adopet.Console.Modelos;
-using Alura.Adopet.Console.Servicos.Abstracoes;
+﻿using Alura.Adopet.Console.Servicos.Abstracoes;
 
 namespace Alura.Adopet.Console.Servicos.Arquivos;
 
-public abstract class LeitorDeArquivoCsv<T> : ILeitorDeArquivos<T>
+public abstract class LeitorArquivoCsv<T> : ILeitorDeArquivo<T>
 {
-    private string caminhoDoArquivoASerLido;
-    public LeitorDeArquivoCsv(string caminhoDoArquivoASerLido)
+    private readonly string caminhoDoArquivoASerLido;
+
+    protected LeitorArquivoCsv(string caminhoDoArquivoASerLido)
     {
         this.caminhoDoArquivoASerLido = caminhoDoArquivoASerLido;
     }

@@ -1,5 +1,9 @@
 ﻿using Alura.Adopet.Console.Servicos.Http;
 using Alura.Adopet.Console.Servicos.Arquivos;
+using Alura.Adopet.Console.Servicos.Abstracoes;
+using System.Reflection;
+using Alura.Adopet.Console.Atributos;
+using Alura.Adopet.Console.Extensions;
 
 namespace Alura.Adopet.Console.Comandos;
 
@@ -12,34 +16,26 @@ public static class ComandosFactory
             return null;
         }
         var comando = argumentos[0];
-        switch (comando)
-        {
-            case "import":
-                var httpClientPet = new PetService(new AdopetAPIClientFactory().CreateClient("adopet"));
-                var leitorDeArquivos = LeitorDeArquivosFactory.CreateLeitorDePets(argumentos[1]);
-                if (leitorDeArquivos is null) { return null; }
-                return new Import(httpClientPet, leitorDeArquivos);
 
-            case "import-clientes":
-                var service = new ClienteService(new AdopetAPIClientFactory().CreateClient("adopet"));
-                var leitorDeArquivosCliente = LeitorDeArquivosFactory.CreateLeitorDeClientes(argumentos[1]);
-                if (leitorDeArquivosCliente is null) { return null; }
-                return new ImportClientes(service, leitorDeArquivosCliente);
+        Type? tipoQueAtendeAInstrucao = Assembly
+            .GetExecutingAssembly()
+            .GetTipoDoComando(comando);
 
-            case "list":
-                var httpClientPetList = new PetService(new AdopetAPIClientFactory().CreateClient("adopet"));
-                return new List(httpClientPetList);
+        if (tipoQueAtendeAInstrucao is null) return null;
 
-            case "show":
-                var leitorDeArquivosShow = LeitorDeArquivosFactory.CreateLeitorDePets(argumentos[1]);
-                if (leitorDeArquivosShow is null) { return null; }
-                return new Show(leitorDeArquivosShow);
+        IEnumerable<IComandoFactory?> fabricasDeComandos = Assembly
+            .GetExecutingAssembly()
+            .GetTypes()
+            // filtre os tipos concretos que implementam IComandoFactory
+            .Where(t => !t.IsInterface && t.IsAssignableTo(typeof(IComandoFactory)))
+            // criar instâncias de cada fábrica (não é o ideal)
+            .Select(f => Activator.CreateInstance(f) as IComandoFactory);
 
-            case "help":
-                var comandoASerExibido = argumentos.Length==2? argumentos[1] : null;
-                return new Help(comandoASerExibido);
+        // recuperar somente o responsável por criar o tipoQueAtendeAInstrucao
+        IComandoFactory? fabrica = fabricasDeComandos
+            .FirstOrDefault(f => f!.ConsegueCriarOTipo(tipoQueAtendeAInstrucao));
 
-            default: return null;
-        }           
+        if (fabrica is null) return null;
+        return fabrica.CriarComando(argumentos);
     }
 }

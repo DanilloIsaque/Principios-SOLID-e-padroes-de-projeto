@@ -1,32 +1,25 @@
 ﻿using Alura.Adopet.Console.Modelos;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
-namespace Alura.Adopet.Console.Servicos.Arquivos
+namespace Alura.Adopet.Console.Servicos.Arquivos;
+
+public class PetsDoCsv : LeitorArquivoCsv<Pet>
 {
-    public class PetsDoCsv : LeitorDeArquivoCsv<Pet>
+
+    public PetsDoCsv(string caminhoDoArquivoASerLido) : base(caminhoDoArquivoASerLido)
     {
-        public PetsDoCsv(string caminhoDoArquivoASerLido) : base(caminhoDoArquivoASerLido)
-        {
-        }
+    }
 
-        protected override Pet CreateObject(string linha)
-        {
-            string[]? propriedades = linha?.Split(';') ?? throw new ArgumentNullException("Texto não pode ser nulo!");
+    protected override Pet CreateObject(string linha)
+    {
+        string[] propriedades = linha.Split(';');
+        bool guidValido = Guid.TryParse(propriedades[0], out Guid petId);
+        if (!guidValido) throw new ArgumentException("Identificador do pet inválido!");
 
-            if (string.IsNullOrEmpty(linha)) throw new ArgumentException("Texto não pode ser vazio");
+        bool tipoValido = int.TryParse(propriedades[2], out int tipoPet);
+        if (!tipoValido) throw new ArgumentException("Tipo do pet inválido!");
 
-            bool guidValido = Guid.TryParse(propriedades[0], out Guid petId);
-            if (!guidValido) throw new ArgumentException("Identificador do pet inválido!");
+        TipoPet tipo = tipoPet == 1 ? TipoPet.Gato : TipoPet.Cachorro;
 
-            bool tipoValido = int.TryParse(propriedades[2], out int tipoPet);
-            if (!tipoValido) throw new ArgumentException("Tipo do pet inválido!");
-
-            //int[] enums = Array.ConvertAll(Enum.GetValues<TipoPet>(), value => (int)value);
-            //if (!enums.Contains(tipoPet)) throw new ArgumentException("Tipo do pet inválido!");
-
-            return new Pet(petId, propriedades[1], int.Parse(propriedades[2]) == 1 ? TipoPet.Gato : TipoPet.Cachorro);
-        }
+        return new Pet(petId, propriedades[1], tipo);
     }
 }

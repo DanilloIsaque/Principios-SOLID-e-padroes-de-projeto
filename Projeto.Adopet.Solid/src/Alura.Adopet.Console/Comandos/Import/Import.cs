@@ -12,9 +12,9 @@ namespace Alura.Adopet.Console.Comandos
     {
         private readonly IApiService<Pet> clientPet;
 
-        private readonly ILeitorDeArquivos<Pet> leitor;
+        private readonly ILeitorDeArquivo<Pet> leitor;
 
-        public Import(IApiService<Pet> clientPet, ILeitorDeArquivos<Pet> leitor)
+        public Import(IApiService<Pet> clientPet, ILeitorDeArquivo<Pet> leitor)
         {
             this.clientPet = clientPet;
             this.leitor = leitor;

@@ -1,15 +1,15 @@
-﻿using Alura.Adopet.Console.Modelos;
+﻿using Alura.Adopet.Console;
+using Alura.Adopet.Console.Modelos;
 using Alura.Adopet.Console.Servicos.Arquivos;
 
 namespace Alura.Adopet.Testes.Servicos;
-
 public class LeitorDeArquivoJsonTest : IDisposable
 {
-    private string caminhoArquivo;
+    private readonly string caminhoArquivo;
+
     public LeitorDeArquivoJsonTest()
     {
-        //Setup
-        string conteudo = @"
+        string json = @"
             [
               {
                 ""Id"": ""68286fbf-f6f4-4924-adab-0637511813e0"",
@@ -28,27 +28,25 @@ public class LeitorDeArquivoJsonTest : IDisposable
               }
             ]
         ";
-
-        string nomeRandomico = $"{Guid.NewGuid()}.json";
-
-        File.WriteAllText(nomeRandomico, conteudo);
-        caminhoArquivo = Path.GetFullPath(nomeRandomico);
+        File.WriteAllText("lista.json", json);
+        caminhoArquivo = Path.GetFullPath("lista.json");
     }
 
     [Fact]
     public void QuandoArquivoExistenteDeveRetornarUmaListaDePets()
     {
         //Arrange            
+
         //Act
-        var listaDePets = new LeitorDeArquivosJson(caminhoArquivo).RealizaLeitura()!;
+        var listaDePets = new PetsDoJson(caminhoArquivo).RealizaLeitura()!;
+
         //Assert
         Assert.NotNull(listaDePets);
-        Assert.IsType<List<Pet>?>(listaDePets);
+        Assert.Equal(3,listaDePets.Count());
     }
 
     public void Dispose()
     {
-        //ClearDown
         File.Delete(caminhoArquivo);
     }
 }

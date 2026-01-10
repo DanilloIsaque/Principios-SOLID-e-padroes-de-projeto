@@ -4,11 +4,11 @@ using Alura.Adopet.Console.Servicos.Abstracoes;
 
 namespace Alura.Adopet.Console.Servicos.Http;
 
-public class PetService: IApiService<Pet>
+public class HttpClientPet : IApiService<Pet>
 {
     private HttpClient client;
 
-    public PetService(HttpClient client)
+    public HttpClientPet(HttpClient client)
     {
         this.client = client;
     }

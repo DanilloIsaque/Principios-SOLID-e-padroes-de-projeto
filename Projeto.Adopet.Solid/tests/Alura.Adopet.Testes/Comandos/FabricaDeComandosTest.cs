@@ -1,4 +1,5 @@
-﻿using Alura.Adopet.Console.Comandos;
+﻿using Alura.Adopet.Console;
+using Alura.Adopet.Console.Comandos;
 
 namespace Alura.Adopet.Testes.Comandos;
 
@@ -15,16 +16,48 @@ public class FabricaDeComandosTest
         Assert.IsType<Import>(comando);
     }
 
-
     [Fact]
     public void DadoUmParametroDeveRetornarUmTipoList()
     {
         //Arrange
-        string[] args = { "import", "lista.csv" };
+        string[] args = { "list", "lista.csv" };
         //Act
         var comando = ComandosFactory.CriarComando(args);
         //Assert
         Assert.IsType<List>(comando);
+    }
+
+    [Fact]
+    public void DadoUmParametroDeveRetornarUmTipoShow()
+    {
+        //Arrange
+        string[] args = { "show", "lista.csv" };
+        //Act
+        var comando = ComandosFactory.CriarComando(args);
+        //Assert
+        Assert.IsType<Show>(comando);
+    }
+
+    [Fact]
+    public void DadoUmParametroDeveRetornarUmTipoHelp()
+    {
+        //Arrange
+        string[] args = { "help", "lista.csv" };
+        //Act
+        var comando = ComandosFactory.CriarComando(args);
+        //Assert
+        Assert.IsType<Help>(comando);
+    }
+
+    [Fact]
+    public void DadoUmParametroDeveRetornarTipoImportClientes()
+    {
+        //Arrange
+        string[] args = { "import-clientes", "lista.csv" };
+        //Act
+        var comando = ComandosFactory.CriarComando(args);
+        //Assert
+        Assert.IsType<ImportClientes>(comando);
     }
 
     [Fact]

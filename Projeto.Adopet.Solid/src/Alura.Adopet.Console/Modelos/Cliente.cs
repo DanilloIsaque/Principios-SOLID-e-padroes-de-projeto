@@ -9,9 +9,9 @@ public class Cliente
         Email = email;
     }
 
-    public Guid Id { get; set; }
-    public string Nome { get; set; }
-    public string Email { get; set; }
+    public Guid Id { get;}
+    public string Nome { get;}
+    public string Email { get; }
     public string? CPF { get; set; }
 
     public override string? ToString()
